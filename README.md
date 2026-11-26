@@ -1,125 +1,127 @@
 # XYRE Wallet
 
-A simple self-custody XRP Ledger wallet built with React, Vite, and `xrpl.js`.
+**Your Keys. Your XRP. Your Freedom.**
 
-## Mainnet only
 
-This edition connects only to **XRP Ledger Mainnet**. There is no Testnet switch and no faucet. Any XRP you send is real XRP.
+## Overview
+
+XYRE is a self-custodial, cross-platform digital wallet built on the
+XRP Ledger (XRPL), designed to make decentralised payments simple,
+secure and accessible to everyday users.
+
+XYRE operates without a centralised user database, authentication
+server or third-party custodian. Users retain control of their
+private keys and digital assets.
 
 ## Features
 
-- Create a new XRP Ledger wallet
-- Import an existing XRPL recovery seed
-- View Mainnet XRP balance
-- Send XRP with optional destination tag
-- Receive XRP with QR code
-- Download recovery seed, private key, or full recovery kit
-- Wallet secrets stay in browser memory only
-- Mainnet server fallback for better availability
-- One-click local launchers for Windows, macOS, and Linux
-- One-click production builders for Windows, macOS, and Linux
-- Deploy-ready `dist/` and packaged web release
+- XRP Ledger Mainnet integration.
+- Self-custodial, local-first architecture.
+- AES-256-GCM encrypted wallet storage.
+- Password and compatible biometric/passkey authentication.
+- Send and receive XRP with QR codes.
+- Local contacts and payment nicknames.
+- Shareable payment requests and digital receipts.
+- Multi-currency balance estimates.
+- Automatic wallet locking.
+- Encrypted backup and recovery.
+- Transaction history and payment alerts.
+- Watch-only wallet mode.
+- Cross-platform PWA support.
+- Public HTTPS deployment through ngrok.
 
-## Requirement
+## Technology Stack
 
-Install **Node.js 20.19+**. Node.js 22 LTS is recommended.
+- React & JavaScript
+- Vite
+- XRP Ledger (xrpl.js)
+- Web Crypto API
+- WebAuthn PRF
+- IndexedDB
+- Node.js
+- Progressive Web App (PWA)
+- ngrok
 
-## One-click local launch
+## Architecture
 
-### Windows
-Double-click:
-
-`RUN-WINDOWS.bat`
-
-### macOS
-Double-click:
-
-`RUN-MAC.command`
-
-If macOS blocks it the first time, right-click the file and choose **Open**.
-
-### Linux
-Double-click `RUN-LINUX.desktop` where supported, or run:
-
-`RUN-LINUX.sh`
-
-The local launcher installs dependencies when needed, builds the wallet, starts a localhost-only server, chooses an available port starting at 5173, and opens your default browser automatically.
-
-## One-click production build
-
-Use these when you want a build that can be uploaded to a website.
-
-### Windows
-Double-click:
-
-`BUILD-PRODUCTION-WINDOWS.bat`
-
-### macOS
-Double-click:
-
-`BUILD-PRODUCTION-MAC.command`
-
-### Linux
-Double-click `BUILD-PRODUCTION-LINUX.desktop` where supported, or run:
-
-`BUILD-PRODUCTION-LINUX.sh`
-
-The builder automatically:
-
-1. Checks that a supported Node.js version is installed.
-2. Installs/updates npm dependencies.
-3. Runs an optimized Vite production build.
-4. Creates `dist/`.
-5. Creates `release/xyre-wallet-web/`.
-6. Creates `release/xyre-wallet-web.zip`.
-7. Opens the `release/` folder when supported.
-
-The generated web build is platform-independent. The same ZIP can be built on Windows, macOS, or Linux and deployed to a static web host.
-
-## Manual production build
-
-```bash
-npm install --include=optional
-npm run release
+```mermaid
+flowchart TD
+    A[XYRE Wallet] --> B[Local Authentication]
+    B --> C[Encrypted Local Vault]
+    C --> D[Local Transaction Signing]
+    D --> E[XRP Ledger Mainnet]
+    E --> A
 ```
 
-Production outputs:
+Private keys remain on the user's device.
+No centralised wallet database is required.
 
-```text
-dist/
-release/
-├── xyre-wallet-web/
-└── xyre-wallet-web.zip
-```
+## Installation
 
-For most static hosting providers, upload the **contents** of `release/xyre-wallet-web/` or extract `xyre-wallet-web.zip` at the website root.
-
-## Manual local launch
+Requirements: Node.js and npm.
 
 ```bash
 npm install --include=optional
 npm run start
 ```
 
-The local wallet runs only on `127.0.0.1`. It starts at port `5173` and automatically tries the next port if that one is already in use.
+Open `http://localhost:5173` in your browser.
 
-## Security notes
+### Web Deployment
 
-- This is a self-custody wallet: anyone with the recovery seed or private key controls the XRP.
-- Do not share recovery files.
-- Keep offline backups.
-- The app intentionally does not save wallet secrets to `localStorage` or a database.
-- Closing/reloading the wallet clears the in-memory wallet session.
-- Mainnet means real funds. Verify address, amount, and destination tag before sending.
-- If you publish this wallet on the web, use HTTPS and avoid third-party scripts that could access wallet secrets.
-- A publicly hosted Mainnet wallet should receive a professional security review before handling significant funds.
+Install ngrok and configure your authentication token:
 
-## Mainnet connectivity
+```bash
+ngrok config add-authtoken YOUR_TOKEN
+npm run web
+```
 
-The app tries these public Mainnet WebSocket servers in order:
+Dedicated launchers are included for Windows, macOS and Linux.
 
-1. `wss://xrplcluster.com/`
-2. `wss://s1.ripple.com/`
-3. `wss://s2.ripple.com/`
+### Production Build
 
-For a high-value or production deployment, use infrastructure you operate or trust rather than relying only on public endpoints.
+```bash
+npm run build
+```
+
+### Testing
+
+```bash
+npm test
+```
+
+## Roadmap
+
+- [x] XRP Mainnet integration
+- [x] Encrypted self-custodial wallet
+- [x] Password and passkey authentication
+- [x] Consumer-friendly payments
+- [x] Cross-platform web deployment
+- [ ] Decentralised payment identities
+- [ ] Native Android and iOS applications
+- [ ] Hardware wallet integration
+- [ ] Multi-signature support
+- [ ] Independent security audit
+
+## Security & Disclaimer
+
+XYRE operates exclusively on XRP Ledger Mainnet.
+
+This project is under active development and has not undergone
+an independent security audit. Users are responsible for
+protecting their recovery credentials and verifying transactions.
+
+Avoid storing significant funds until production verification
+and security auditing are complete.
+
+XYRE is an independent project and is not affiliated with Ripple.
+
+## Developer
+
+**Abhishek Rahang** — Founder & Developer of XYRE Wallet.
+
+---
+
+> The simplicity of digital banking.
+> The independence of blockchain.
+> The freedom of self-custody.

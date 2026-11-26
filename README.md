@@ -97,11 +97,6 @@ npm test
 - [x] Password and passkey authentication
 - [x] Consumer-friendly payments
 - [x] Cross-platform web deployment
-- [ ] Decentralised payment identities
-- [ ] Native Android and iOS applications
-- [ ] Hardware wallet integration
-- [ ] Multi-signature support
-- [ ] Independent security audit
 
 ## Security & Disclaimer
 
